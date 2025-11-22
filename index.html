@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media App</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">
+                    <span style="font-size: 36px;">📱</span>
+                    <span style="letter-spacing: -1px;">SocialApp</span>
+                </h1>
+                <div class="header-right">
+                    <span id="welcomeUser" class="welcome-text"></span>
+                    <button id="themeToggle" class="btn-icon" title="Toggle theme">🌙</button>
+                    <button id="logoutBtn" class="btn-secondary">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Left Sidebar (hidden on mobile) -->
+        <aside class="left-sidebar">
+            <!-- Future: Add shortcuts, groups, etc. -->
+        </aside>
+
+        <!-- Center Content -->
+        <main class="center-content">
+            <!-- Create Post Section -->
+            <div class="create-post-card">
+                <h2>Create Post</h2>
+                <form id="createPostForm">
+                    <textarea id="postText" placeholder="What's on your mind?" rows="3" required></textarea>
+                    <input type="url" id="postImage" placeholder="Image URL (optional)">
+                    <div id="imagePreview" class="image-preview"></div>
+                    <button type="submit" class="btn-primary">Post</button>
+                </form>
+            </div>
+
+            <!-- Search and Filters -->
+            <div class="controls-card">
+                <input type="text" id="searchInput" placeholder="🔍 Search posts..." class="search-input">
+                
+                <div class="controls-row">
+                    <div class="sort-buttons">
+                        <button class="btn-sort active" data-sort="latest">Latest</button>
+                        <button class="btn-sort" data-sort="oldest">Oldest</button>
+                        <button class="btn-sort" data-sort="liked">Most Liked</button>
+                    </div>
+                    
+                    <div class="filter-checkboxes">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="filterImages">
+                            <span>Only with images</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="filterLiked">
+                            <span>Only liked</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Posts Feed -->
+            <div id="postsFeed" class="posts-feed"></div>
+        </main>
+
+        <!-- Right Sidebar (hidden on mobile) -->
+        <aside class="right-sidebar">
+            <!-- Future: Add contacts, suggestions, etc. -->
+        </aside>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="scripts/app.js"></script>
+</body>
+</html>
